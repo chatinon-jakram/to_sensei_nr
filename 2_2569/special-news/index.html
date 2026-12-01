@@ -4,18 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Special News | ข่าวจากชตินนท์</title>
+<title>Special News | Chatinon Jakram</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
-    font-family: 'Kanit', sans-serif;
     box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
 }
 
 body {
@@ -32,9 +29,8 @@ body {
     height: 350px;
     border-radius: 50%;
     filter: blur(120px);
-    opacity: .18;
+    opacity: .15;
     pointer-events: none;
-    z-index: 0;
 }
 
 .glow-green {
@@ -61,43 +57,46 @@ body {
 }
 
 .news-card {
-    transition: all .3s ease;
+    transition: transform .2s ease, border-color .2s ease,
+                box-shadow .2s ease;
     cursor: pointer;
-    position: relative;
-    overflow: hidden;
+    min-width: 0;
 }
 
 .news-card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-4px);
 }
 
 .news-card:active {
-    transform: scale(.97);
+    transform: scale(.985);
 }
 
 .green-card:hover {
     border-color: #00e89b;
-    box-shadow: 0 0 35px rgba(0,232,155,.15);
+    box-shadow: 0 0 25px rgba(0,232,155,.12);
 }
 
 .red-card:hover {
     border-color: #ff455e;
-    box-shadow: 0 0 35px rgba(255,69,94,.15);
+    box-shadow: 0 0 25px rgba(255,69,94,.12);
 }
 
-.pulse-dot {
-    animation: pulse 1.5s infinite;
+.shine-text {
+    background: linear-gradient(90deg,#fff,#9fffd4,#fff);
+    background-size: 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
-@keyframes pulse {
-    0%,100% { opacity: 1; }
-    50% { opacity: .3; }
+.enter {
+    animation: appear .35s ease both;
 }
 
-@keyframes fadeIn {
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(10px);
     }
     to {
         opacity: 1;
@@ -105,53 +104,29 @@ body {
     }
 }
 
-@keyframes zoomIn {
-    from {
-        opacity: 0;
-        transform: scale(.92);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-@keyframes shine {
-    0% { background-position: -200% center; }
-    100% { background-position: 200% center; }
-}
-
-.animate-in {
-    animation: fadeIn .65s ease both;
-}
-
 .story-box {
-    animation: zoomIn .5s ease both;
-}
-
-.shine-text {
-    background: linear-gradient(
-        90deg,
-        #fff,
-        #9fffd4,
-        #fff,
-        #9fffd4,
-        #fff
-    );
-    background-size: 200%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    animation: shine 5s linear infinite;
+    transition: border-color .2s ease;
 }
 
 button {
     cursor: pointer;
 }
 
-@media (max-width: 480px) {
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+@media(max-width:480px) {
     .news-card {
-        min-height: 225px;
+        min-height: 220px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -164,133 +139,119 @@ button {
 
 <main class="main-content max-w-6xl mx-auto px-4 py-8 md:py-12">
 
-    <!-- HEADER -->
+<header class="text-center mb-10 enter">
 
-    <header class="text-center mb-10 animate-in">
+    <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-5">
+        <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+        <span class="text-xs tracking-widest text-gray-300">
+            SPECIAL NEWS BROADCAST
+        </span>
+    </div>
 
-        <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-5">
-            <span class="w-2 h-2 bg-red-500 rounded-full pulse-dot"></span>
-            <span class="text-xs tracking-widest text-gray-300">
-                SPECIAL NEWS BROADCAST
-            </span>
+    <h1 class="text-4xl md:text-6xl font-bold shine-text">
+        BREAKING NEWS
+    </h1>
+
+    <p class="text-gray-400 mt-3 text-sm md:text-base">
+        รายงานข่าวพิเศษจากนายชตินนท์ จากรัมย์
+    </p>
+
+    <div class="w-20 h-1 bg-gradient-to-r from-green-400 to-red-500 mx-auto mt-6 rounded-full"></div>
+
+</header>
+
+
+<!-- HOME -->
+
+<section id="selection" class="enter">
+
+    <div class="text-center mb-7">
+        <h2 class="text-xl md:text-2xl font-semibold">
+            เรียนเซนเซครับ วันนี้ผมมีข่าวมารายงาน
+        </h2>
+
+        <p class="text-gray-400 mt-2 text-sm">
+            กรุณาเลือกข่าวที่ต้องการรับฟัง
+        </p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 max-w-lg mx-auto mb-8">
+
+        <div class="glass rounded-2xl p-3 text-center">
+            <div class="text-green-400 text-2xl font-bold">๐๒</div>
+            <div class="text-xs text-gray-400">ข่าวไม่ร้าย ๒ เรื่อง</div>
         </div>
 
-        <h1 class="text-4xl md:text-6xl font-bold shine-text">
-            BREAKING NEWS
-        </h1>
+        <div class="glass rounded-2xl p-3 text-center">
+            <div class="text-red-400 text-2xl font-bold">๐๑</div>
+            <div class="text-xs text-gray-400">ข่าวร้าย ๑ เรื่อง</div>
+        </div>
 
-        <p class="text-gray-400 mt-3 text-sm md:text-base">
-            รายงานข่าวพิเศษจากนายชตินนท์ จากรัมย์
-        </p>
+    </div>
 
-        <div class="w-20 h-1 bg-gradient-to-r from-green-400 to-red-500 mx-auto mt-6 rounded-full"></div>
+    <div class="grid grid-cols-2 gap-3 md:gap-6">
 
-    </header>
+        <button onclick="navigate('home_good')"
+            class="news-card green-card glass rounded-2xl md:rounded-3xl p-4 md:p-8 text-left">
 
+            <div class="text-3xl md:text-5xl mb-5">🟢</div>
 
-    <!-- CHOICE SCREEN -->
+            <div class="text-green-400 text-xs tracking-widest mb-2">
+                GOOD NEWS
+            </div>
 
-    <section id="selection" class="animate-in">
+            <h3 class="text-xl md:text-3xl font-bold text-green-300">
+                ข่าวไม่ร้าย
+            </h3>
 
-        <div class="text-center mb-7">
-            <h2 class="text-xl md:text-2xl font-semibold">
-                เรียนเซนเซครับ วันนี้ผมมีข่าวมารายงาน
-            </h2>
-
-            <p class="text-gray-400 mt-2 text-sm">
-                กรุณาเลือกข่าวที่ต้องการรับฟัง
+            <p class="text-gray-400 text-xs md:text-sm mt-3 leading-relaxed">
+                ข่าวที่ฟังแล้วสบายใจ มีเรื่องดี ๆ มาแจ้งให้ทราบครับ
             </p>
-        </div>
+
+            <div class="mt-6 text-green-400 text-xs md:text-sm">
+                เลือกรับฟัง →
+            </div>
+        </button>
 
 
-        <!-- NEWS COUNTS -->
+        <button onclick="navigate('news_bad_01')"
+            class="news-card red-card glass rounded-2xl md:rounded-3xl p-4 md:p-8 text-left">
 
-        <div class="grid grid-cols-2 gap-3 max-w-lg mx-auto mb-8">
+            <div class="text-3xl md:text-5xl mb-5">🔴</div>
 
-            <div class="glass rounded-2xl p-3 text-center">
-                <div class="text-green-400 text-2xl font-bold">๐๒</div>
-                <div class="text-xs text-gray-400">ข่าวไม่ร้าย ๒ เรื่อง</div>
+            <div class="text-red-400 text-xs tracking-widest mb-2">
+                BAD NEWS
             </div>
 
-            <div class="glass rounded-2xl p-3 text-center">
-                <div class="text-red-400 text-2xl font-bold">๐๑</div>
-                <div class="text-xs text-gray-400">ข่าวร้าย ๑ เรื่อง</div>
+            <h3 class="text-xl md:text-3xl font-bold text-red-300">
+                ข่าวร้าย
+            </h3>
+
+            <p class="text-gray-400 text-xs md:text-sm mt-3 leading-relaxed">
+                มีเรื่องที่ไม่ค่อยดี ต้องรายงานให้เซนเซทราบครับ
+            </p>
+
+            <div class="mt-6 text-red-400 text-xs md:text-sm">
+                เลือกรับฟัง →
             </div>
+        </button>
 
-        </div>
+    </div>
 
+    <p class="text-center text-gray-600 text-xs mt-8">
+        NEWS DEPARTMENT
+    </p>
 
-        <!-- TWO SIDES -->
-
-        <div class="grid grid-cols-2 gap-3 md:gap-6">
-
-            <!-- GOOD NEWS -->
-
-            <button onclick="chooseNews('good')"
-                class="news-card green-card glass rounded-2xl md:rounded-3xl p-4 md:p-8 text-left">
-
-                <div class="text-3xl md:text-5xl mb-5">🟢</div>
-
-                <div class="text-green-400 text-xs tracking-widest mb-2">
-                    GOOD NEWS
-                </div>
-
-                <h3 class="text-xl md:text-3xl font-bold text-green-300">
-                    ข่าวไม่ร้าย
-                </h3>
-
-                <p class="text-gray-400 text-xs md:text-sm mt-3 leading-relaxed">
-                    ข่าวที่ฟังแล้วสบายใจ
-                    มีเรื่องดี ๆ มาแจ้งให้ทราบครับ
-                </p>
-
-                <div class="mt-6 text-green-400 text-xs md:text-sm font-medium">
-                    เลือกรับฟัง →
-                </div>
-
-            </button>
+</section>
 
 
-            <!-- BAD NEWS -->
+<!-- STORY -->
 
-            <button onclick="chooseNews('bad')"
-                class="news-card red-card glass rounded-2xl md:rounded-3xl p-4 md:p-8 text-left">
+<section id="story" class="hidden">
 
-                <div class="text-3xl md:text-5xl mb-5">🔴</div>
+    <div class="story-box glass rounded-3xl p-6 md:p-12 max-w-3xl mx-auto">
 
-                <div class="text-red-400 text-xs tracking-widest mb-2">
-                    BAD NEWS
-                </div>
-
-                <h3 class="text-xl md:text-3xl font-bold text-red-300">
-                    ข่าวร้าย
-                </h3>
-
-                <p class="text-gray-400 text-xs md:text-sm mt-3 leading-relaxed">
-                    มีเรื่องที่ไม่ค่อยดี
-                    ต้องรายงานให้เซนเซทราบครับ
-                </p>
-
-                <div class="mt-6 text-red-400 text-xs md:text-sm font-medium">
-                    เลือกรับฟัง →
-                </div>
-
-            </button>
-
-        </div>
-
-        <p class="text-center text-gray-600 text-xs mt-8">
-            โปรดเลือกหนึ่งรายการเพื่อเริ่มรับฟังรายงานข่าว
-        </p>
-
-    </section>
-
-
-    <!-- STORY SCREEN -->
-
-    <section id="story" class="hidden">
-
-        <div class="story-box glass rounded-3xl p-6 md:p-12 max-w-3xl mx-auto text-center">
+        <div class="text-center">
 
             <div id="story-label"
                 class="inline-block rounded-full px-4 py-2 text-xs tracking-widest mb-7">
@@ -303,118 +264,176 @@ button {
 
             <h2 id="story-title"
                 class="text-2xl md:text-4xl font-bold mb-6">
-                ข่าว
             </h2>
 
             <p id="story-text"
                 class="text-gray-300 text-base md:text-xl leading-loose whitespace-pre-line">
             </p>
 
-            <div class="mt-9 pt-6 border-t border-white/10">
+        </div>
 
-                <p id="story-progress"
-                    class="text-gray-500 text-xs mb-5">
-                    รายงานข่าว
-                </p>
+        <div class="mt-9 pt-6 border-t border-white/10 text-center">
 
-                <button id="next-button"
-                    onclick="nextNews()"
-                    class="w-full md:w-auto px-9 py-3 rounded-xl font-semibold bg-white text-gray-900 hover:scale-105 transition">
-                    ข่าวถัดไป →
+            <p id="story-progress"
+                class="text-gray-500 text-xs mb-5">
+            </p>
+
+            <button id="next-button"
+                onclick="nextNews()"
+                class="w-full md:w-auto px-9 py-3 rounded-xl font-semibold bg-white text-gray-900 hover:bg-gray-200 transition">
+                ข่าวถัดไป →
+            </button>
+
+            <div class="mt-5">
+                <button onclick="navigate('home')"
+                    class="text-gray-500 hover:text-white text-sm transition">
+                    ← กลับหน้าหลัก
                 </button>
-
             </div>
 
         </div>
 
-    </section>
+    </div>
+
+</section>
 
 
-    <!-- FOOTER -->
-
-    <footer class="text-center mt-12 text-gray-600 text-xs">
-        <p>NEWS DEPARTMENT</p>
-        <p class="mt-1">Presented by Chatinon Jakram</p>
-    </footer>
+<footer class="text-center mt-12 text-gray-600 text-xs">
+    <p>NEWS DEPARTMENT</p>
+    <p class="mt-1">Presented by Chatinon Jakram</p>
+</footer>
 
 </main>
 
 
 <script>
 
-let newsSequence = [];
-let currentIndex = 0;
+// ======================================
+// NEWS DATABASE
+// ======================================
 
-const stories = {
+const news = {
 
-    bad: {
+    news_bad_01: {
         label: "BAD NEWS",
         title: "มีข่าวร้ายมาแจ้งครับ",
         icon: "🔴",
         color: "bg-red-500/10 text-red-400",
-        button: "เปิดข่าวไม่ร้าย →",
-        text: "ตอนนี้พัสดุหล่นหายจากพนักงาน ทำให้ไม่ได้รับของครับ"
+        text: "ตอนนี้พัสดุหล่นหายจากพนักงาน ทำให้ไม่ได้รับของครับ",
+        next: "news_good_02",
+        nextText: "เปิดข่าวไม่ร้าย →",
+        progress: "รายงานข่าวที่ ๑"
     },
 
-    goodFirst: {
+    news_good_01: {
         label: "GOOD NEWS",
         title: "มีข่าวไม่ร้ายมาแจ้งครับ",
         icon: "🟢",
         color: "bg-green-500/10 text-green-400",
-        button: "ถัดไป: ข่าวร้าย →",
-        text: "ตอนนี้พัสดุมาถึงแล้วครับ"
+        text: "ตอนนี้พัสดุมาถึงแล้วครับ",
+        next: "news_bad_01",
+        nextText: "ถัดไป: ข่าวร้าย →",
+        progress: "รายงานข่าวที่ ๑"
     },
 
-    goodFinal: {
+    news_good_02: {
         label: "GOOD NEWS • FINAL REPORT",
         title: "ข่าวดีครับเซนเซ!",
         icon: "🎉",
         color: "bg-emerald-500/10 text-emerald-400",
-        button: "กลับหน้าหลัก ↺",
-        text: "แต่ตอนนี้แม่ของผมอยู่ ๆ ก็ลืมบัตรประชาชนไว้ที่บ้าน ก็เลยไปเอาก่อน แล้วกลับไปที่ร้านถูกดีมีมาตรฐาน แถวนั้นมีสนามบาสเก็ตบอล แม่ผมสังเกตเห็นพัสดุแล้วครับ\n\nสรุปว่าตอนนี้ได้พัสดุครบ ๒ ชิ้น ๒ อุปกรณ์แล้วครับ"
+        text: "แต่ตอนนี้ แม่ของผมอยู่ ๆ ก็ลืมบัตรประชาชนไว้ที่บ้าน ก็เลยไปเอาก่อน แล้วกลับไปที่ร้านถูกดีมีมาตรฐาน แถวนั้นมีสนามบาสเก็ตบอล แม่ผมสังเกตเห็นพัสดุแล้วครับ\n\nสรุปว่าตอนนี้ได้พัสดุครบ ๒ ชิ้น ๒ อุปกรณ์แล้วครับ",
+        next: "home",
+        nextText: "กลับหน้าหลัก ↺",
+        progress: "รายงานข่าวสรุป"
     }
 
 };
 
 
-function chooseNews(type) {
+// ======================================
+// URL ROUTING
+// ======================================
 
-    currentIndex = 0;
+// รูปแบบ URL:
+// index.html?news_bad_01
+// index.html?news_good_01
+// index.html?news_good_02
 
-    if (type === "bad") {
+function readRoute() {
 
-        newsSequence = [
-            stories.bad,
-            stories.goodFinal
-        ];
+    const query = location.search.substring(1);
 
-    } else {
+    if (news[query]) return query;
 
-        newsSequence = [
-            stories.goodFirst,
-            stories.bad,
-            stories.goodFinal
-        ];
+    // รองรับรูปแบบ ?news=bad_01 ด้วย
+    const params = new URLSearchParams(location.search);
+    const alternative = params.get("news");
 
+    if (alternative && news["news_" + alternative]) {
+        return "news_" + alternative;
     }
 
-    document.getElementById("selection").classList.add("hidden");
-    document.getElementById("story").classList.remove("hidden");
+    return "home";
+}
 
-    showStory();
+
+function navigate(route) {
+
+    const target = route === "home_good"
+        ? "news_good_01"
+        : route;
+
+    const query = target === "home"
+        ? ""
+        : "?" + target;
+
+    const newURL = location.pathname + query + location.hash;
+
+    try {
+
+        history.pushState({ route: target }, "", newURL);
+        render(target);
+
+    } catch (error) {
+
+        // สำรองกรณีเปิดผ่าน file://
+        location.href = newURL;
+
+    }
 
 }
 
 
-function showStory() {
+// ======================================
+// DISPLAY
+// ======================================
 
-    const item = newsSequence[currentIndex];
+function render(route) {
 
-    const label = document.getElementById("story-label");
+    const selection = document.getElementById("selection");
+    const story = document.getElementById("story");
 
-    label.className =
+    if (route === "home" || !news[route]) {
+
+        selection.classList.remove("hidden");
+        story.classList.add("hidden");
+
+        animate(selection);
+        document.title = "Special News | Chatinon Jakram";
+
+        return;
+    }
+
+    selection.classList.add("hidden");
+    story.classList.remove("hidden");
+
+    const item = news[route];
+
+    document.getElementById("story-label").className =
         "inline-block rounded-full px-4 py-2 text-xs tracking-widest mb-7 " +
         item.color;
+
+    document.getElementById("story-label").textContent = item.label;
 
     document.getElementById("story-icon").textContent = item.icon;
 
@@ -422,50 +441,67 @@ function showStory() {
 
     document.getElementById("story-text").textContent = item.text;
 
-    document.getElementById("next-button").textContent = item.button;
+    document.getElementById("story-progress").textContent = item.progress;
 
-    document.getElementById("story-progress").textContent =
-        "รายงานข่าวที่ " + (currentIndex + 1) +
-        " จาก " + newsSequence.length + " รายการ";
+    document.getElementById("next-button").textContent = item.nextText;
 
-    // เล่น Animation ใหม่ทุกครั้ง
+    document.getElementById("next-button").onclick = function() {
+        navigate(item.next);
+    };
 
-    const box = document.querySelector(".story-box");
+    animate(story);
 
-    box.style.animation = "none";
-
-    void box.offsetWidth;
-
-    box.style.animation = "zoomIn .5s ease both";
+    document.title = item.title + " | Special News";
 
 }
 
+
+// ======================================
+// ANIMATION
+// ======================================
+
+function animate(element) {
+
+    element.classList.remove("enter");
+
+    void element.offsetWidth;
+
+    element.classList.add("enter");
+
+}
+
+
+// ======================================
+// NEXT NEWS
+// ======================================
 
 function nextNews() {
 
-    if (currentIndex < newsSequence.length - 1) {
+    const current = readRoute();
 
-        currentIndex++;
-
-        showStory();
-
-    } else {
-
-        // กลับสู่หน้าหลัก
-
-        document.getElementById("story").classList.add("hidden");
-
-        document.getElementById("selection").classList.remove("hidden");
-
-        currentIndex = 0;
-        newsSequence = [];
-
+    if (news[current]) {
+        navigate(news[current].next);
     }
 
 }
+
+
+// ======================================
+// BROWSER BACK / FORWARD
+// ======================================
+
+window.addEventListener("popstate", function() {
+    render(readRoute());
+});
+
+
+// ======================================
+// INITIALIZE
+// ======================================
+
+render(readRoute());
 
 </script>
 
 </body>
 </html>
-
